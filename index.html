@@ -818,10 +818,16 @@
     return { total: total, checked: checked };
   }
 
-  function scoreColor(pct) {
-    if (pct >= SCORE_THRESHOLD_GREAT) return getCssVar("--great");
-    if (pct >= SCORE_THRESHOLD_GOOD) return getCssVar("--good");
-    if (pct >= SCORE_THRESHOLD_WARN) return getCssVar("--warn");
+  // thresholds省略時はチェックリストのしきい値を使う。写真判定はPHOTO_THRESHOLD_*の
+  // しきい値(90/70/50とは別物)で文言(photoVerdictText)が決まるため、色もそれに
+  // 合わせて渡す必要がある。渡さないと、例えば写真スコア80点は文言上「きれいに
+  // 片付いていそう」(>=75)なのに、色はチェックリスト用の90点基準で緑にならず
+  // 青(やや低い評価の色)になってしまい、文言と色が食い違って見えていた。
+  function scoreColor(pct, thresholds) {
+    var t = thresholds || { great: SCORE_THRESHOLD_GREAT, good: SCORE_THRESHOLD_GOOD, warn: SCORE_THRESHOLD_WARN };
+    if (pct >= t.great) return getCssVar("--great");
+    if (pct >= t.good) return getCssVar("--good");
+    if (pct >= t.warn) return getCssVar("--warn");
     return getCssVar("--bad");
   }
 
@@ -1215,7 +1221,7 @@
   function renderPhotoResult(dataUrl, score, m) {
     document.getElementById("photoResult").style.display = "flex";
     document.getElementById("photoThumb").src = dataUrl;
-    var color = scoreColor(score);
+    var color = scoreColor(score, { great: PHOTO_THRESHOLD_TIDY, good: PHOTO_THRESHOLD_OK, warn: PHOTO_THRESHOLD_MESSY });
     var verdictEl = document.getElementById("photoVerdict");
     verdictEl.textContent = photoVerdictText(score) + "(推定 " + score + " 点)";
     verdictEl.style.color = color;
