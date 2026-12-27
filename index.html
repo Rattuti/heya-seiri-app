@@ -58,7 +58,11 @@
   .score-inner .pct { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .score-inner .pct-sign { font-size: var(--fs-xs); color: var(--muted); }
   .score-detail { flex: 1; min-width: 180px; }
-  .score-verdict { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+  /* great/good/warnの3色は白背景とのコントラスト比が約3.4〜3.6:1でAA通常文字(4.5:1)
+     未達(2026-12-20の点検で指摘、--greatは--accentボタン色と共有のため色は変えない)。
+     文字サイズを14pt相当(太字18.66px)以上にするとWCAG上「大きな文字」扱いとなり
+     閾値が3:1に緩和されるため、太字のまま1.3remに上げてAAを満たす(色は変更なし)。 */
+  .score-verdict { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
   .score-sub { color: var(--muted); font-size: var(--fs-m); }
 
   .cat-progress-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
@@ -144,7 +148,8 @@
   .photo-preview-row { display: flex; gap: 16px; align-items: flex-start; margin-top: 14px; flex-wrap: wrap; }
   #photoThumb { width: 140px; height: 140px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; }
   .photo-metrics { flex: 1; min-width: 200px; }
-  .photo-score-verdict { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  /* score-verdictと同じ理由(上のコメント参照)で、色はそのままサイズのみ引き上げる */
+  .photo-score-verdict { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
   .metric-bar-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 8px; font-size: var(--fs-s); color: var(--muted); margin-top: 8px; }
   .metric-bar-row .bar-track { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
   .metric-bar-row .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
